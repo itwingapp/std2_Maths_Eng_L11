@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<title>Mathematics Class 2 - Unit 11 Counting Pictures</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap');
+*{box-sizing:border-box;font-family:'Noto Sans Malayalam',sans-serif}
+body{background:linear-gradient(135deg,#fff7ed,#ffedd5 50%,#fed7aa);min-height:100vh;margin:0}
+.app-container{max-width:560px;margin:0 auto;padding:12px;padding-bottom:48px}
+.screen{display:none}.screen.active{display:block}
+.header{background:linear-gradient(135deg,#ea580c,#c2410c);color:#fff;padding:12px 16px;border-radius:16px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.header h1{font-size:1.05rem;font-weight:700;flex:1}
+.back-btn{background:rgba(255,255,255,.2);border:none;color:#fff;padding:6px 12px;border-radius:10px;font-weight:600;cursor:pointer}
+.content-card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.08);margin-bottom:14px}
+.category-card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;border:2px solid #fdba74}
+.category-title{font-size:1.05rem;font-weight:700;color:#c2410c;margin-bottom:12px;border-bottom:2px dashed #fdba74;padding-bottom:6px}
+.btn-main{width:100%;padding:12px 14px;border-radius:12px;border:none;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer;margin-bottom:8px;box-shadow:0 4px 0 rgba(0,0,0,.15);text-align:left}
+.btn-check{background:linear-gradient(135deg,#ea580c,#c2410c);color:#fff;border:none;padding:12px 28px;border-radius:12px;font-weight:700;cursor:pointer;margin-top:14px;width:100%}
+.number-box{border:2px solid #94a3b8;border-radius:10px;text-align:center;font-size:1.2rem;font-weight:700;padding:6px;width:64px}
+.number-box.correct-box{border-color:#059669!important;background:#d1fae5!important}
+.number-box.wrong-box{border-color:#dc2626!important;background:#fee2e2!important}
+.shape-btn{border:3px solid #94a3b8;background:#f8fafc;padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer;margin:4px}
+.shape-btn.selected{border-color:#ea580c;background:#ffedd5}
+.zoom-bar{position:fixed;bottom:12px;right:12px;z-index:999;display:flex;gap:6px;background:rgba(255,255,255,.95);padding:6px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.zoom-bar button{width:36px;height:36px;border-radius:8px;border:none;background:#ea580c;color:#fff;font-weight:700;font-size:1.2rem;cursor:pointer}
+@media print{body *{visibility:hidden!important}#unitQPPrintArea,#unitQPPrintArea *{visibility:visible!important}#unitQPPrintArea{position:absolute!important;left:1cm!important;top:1cm!important;width:calc(100% - 2cm)!important;padding:.4cm!important;border:1.5px solid #222!important;background:#fff!important}.no-print,button,.back-btn,.header,.zoom-bar{display:none!important}@page{margin:0;size:A4}}
+</style>
+</head>
+<body>
+<div class="app-container" id="appBody">
+
+<div id="homeScreen" class="screen active">
+<div class="text-center mb-5 pt-3">
+<h1 class="text-3xl font-bold text-orange-700 mb-1">Mathematics - Class 2</h1>
+<p class="text-orange-600 font-bold text-lg mb-1">Unit 11 : Counting Pictures</p>
+<p class="text-sm text-gray-500 mt-2 bg-white inline-block px-4 py-1 rounded-full border border-orange-200">Prepared by : Smart Vidhya</p>
+</div>
+<div class="category-card">
+<h3 class="category-title">🎪 Festival Fair · Dolls</h3>
+<button class="btn-main bg-orange-500" onclick="showScreen('dollCountScreen')">🪆 Doll Count</button>
+<button class="btn-main bg-amber-500" onclick="showScreen('birdDollScreen')">🦜 Bird Dolls</button>
+<button class="btn-main bg-yellow-600" onclick="showScreen('dollPriceScreen')">💰 Doll Price</button>
+</div>
+<div class="category-card" style="background:#eff6ff;border-color:#bfdbfe">
+<h3 class="category-title text-blue-800">🧸 Toys · Favourites</h3>
+<button class="btn-main bg-blue-500" onclick="showScreen('toyFavScreen')">🚗 Favourite Toy</button>
+<button class="btn-main bg-sky-500" onclick="showScreen('toyTableScreen')">📋 Toy Table</button>
+</div>
+<div class="category-card" style="background:#f0fdf4;border-color:#bbf7d0">
+<h3 class="category-title text-green-800">🌸 Flowers</h3>
+<button class="btn-main bg-green-500" onclick="showScreen('flowerScreen')">🌺 Different Flowers</button>
+</div>
+<div class="category-card" style="background:#fef2f2;border-color:#fecaca">
+<h3 class="category-title text-red-800">📝 Exam Corner</h3>
+<button class="btn-main bg-red-600" onclick="showScreen('modelQPScreen')">📄 Model Question Paper</button>
+<button class="btn-main bg-rose-700" onclick="showScreen('unitQPScreen')">📄 Unit Question Paper</button>
+</div>
+</div>
+
+<!-- DOLL COUNT -->
+<div id="dollCountScreen" class="screen">
+<div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅ Back</button><h1>Doll Count</h1></div>
+<div class="content-card text-center">
+<p class="font-bold mb-2">🎪 Festival Fair – Look at the dolls</p>
+<p class="text-sm text-gray-600 mb-3">How many of each type of doll? Write in the table.</p>
+
+<!-- Visual dolls grid -->
+<div class="grid grid-cols-2 gap-3 mb-4">
+  <div class="bg-pink-50 p-3 rounded-xl border-2 border-pink-200">
+    <p class="text-3xl mb-1">🐰🐰🐰🐰</p>
+    <p class="font-bold text-sm">Rabbit</p>
+  </div>
+  <div class="bg-amber-50 p-3 rounded-xl border-2 border-amber-200">
+    <p class="text-3xl mb-1">🐵🐵🐵</p>
+    <p class="font-bold text-sm">Monkey</p>
+  </div>
+  <div class="bg-purple-50 p-3 rounded-xl border-2 border-purple-200">
+    <p class="text-3xl mb-1">🐱🐱🐱🐱🐱</p>
+    <p class="font-bold text-sm">Cat</p>
+  </div>
+  <div class="bg-blue-50 p-3 rounded-xl border-2 border-blue-200">
+    <p class="text-3xl mb-1">🐶🐶</p>
+    <p class="font-bold text-sm">Dog</p>
+  </div>
+</div>
+
+<!-- Table fill -->
+<div class="bg-orange-50 p-3 rounded-xl border mb-3 text-left">
+<p class="font-bold mb-2 text-center">📋 Table</p>
+<table class="w-full text-center border-collapse">
+<tr class="bg-orange-100"><th class="border p-2">Doll</th><th class="border p-2">Count</th></tr>
+<tr><td class="border p-2">🐰 Rabbit</td><td class="border p-2"><input id="dc_rabbit" type="number" class="number-box w-14 h-10"></td></tr>
+<tr><td class="border p-2">🐵 Monkey</td><td class="border p-2"><input id="dc_monkey" type="number" class="number-box w-14 h-10"></td></tr>
+<tr><td class="border p-2">🐱 Cat</td><td class="border p-2"><input id="dc_cat" type="number" class="number-box w-14 h-10"></td></tr>
+<tr><td class="border p-2">🐶 Dog</td><td class="border p-2"><input id="dc_dog" type="number" class="number-box w-14 h-10"></td></tr>
+</table>
+</div>
+
+<div class="bg-amber-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">1) Which Dollis most?</p>
+<button class="shape-btn dc-btn" onclick="sel('dc1',this,'cat')">🐱 Cat</button>
+<button class="shape-btn dc-btn" onclick="sel('dc1',this,'rabbit')">🐰 Rabbit</button>
+<button class="shape-btn dc-btn" onclick="sel('dc1',this,'monkey')">🐵 Monkey</button>
+</div>
+
+<div class="bg-yellow-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">2) most least Which Dollis?</p>
+<button class="shape-btn dc-btn" onclick="sel('dc2',this,'dog')">🐶 Dog</button>
+<button class="shape-btn dc-btn" onclick="sel('dc2',this,'monkey')">🐵 Monkey</button>
+<button class="shape-btn dc-btn" onclick="sel('dc2',this,'cat')">🐱 Cat</button>
+</div>
+
+<div class="bg-lime-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">3) Total How many Dolls? <input id="dc3" type="number" class="number-box w-14 h-10 inline"></p>
+</div>
+
+<div class="bg-green-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">4) Catthan Dog least How many? <input id="dc4" type="number" class="number-box w-14 h-10 inline"></p>
+</div>
+
+<div class="bg-emerald-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">5) Rabbit + Monkey = <input id="dc5" type="number" class="number-box w-14 h-10 inline"></p>
+</div>
+
+<button class="btn-check" onclick="checkDC()">Check</button>
+</div></div>
+<div id="birdDollScreen" class="screen">
+<div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅ Back</button><h1>Bird Dolls</h1></div>
+<div class="content-card text-center">
+<p class="font-bold mb-2">🦜 birdDollof picture look</p>
+<p class="text-sm text-gray-600 mb-3">each How many? Table write.</p>
+
+<div class="grid grid-cols-2 gap-3 mb-4">
+  <div class="bg-green-50 p-3 rounded-xl border-2 border-green-200">
+    <p class="text-2xl mb-1">🦜🦜🦜🦜🦜🦜</p>
+    <p class="font-bold text-sm">Parrot</p>
+  </div>
+  <div class="bg-yellow-50 p-3 rounded-xl border-2 border-yellow-200">
+    <p class="text-2xl mb-1">🦆🦆🦆🦆</p>
+    <p class="font-bold text-sm">Duck</p>
+  </div>
+  <div class="bg-orange-50 p-3 rounded-xl border-2 border-orange-200">
+    <p class="text-2xl mb-1">🐔🐔🐔🐔🐔</p>
+    <p class="font-bold text-sm">Hen</p>
+  </div>
+  <div class="bg-purple-50 p-3 rounded-xl border-2 border-purple-200">
+    <p class="text-2xl mb-1">🦉🦉🦉</p>
+    <p class="font-bold text-sm">Owl</p>
+  </div>
+  <div class="bg-sky-50 p-3 rounded-xl border-2 border-sky-200 col-span-2">
+    <p class="text-2xl mb-1">🦅🦅</p>
+    <p class="font-bold text-sm">Eagle</p>
+  </div>
+</div>
+
+<div class="bg-blue-50 p-3 rounded-xl border mb-3 text-left">
+<p class="font-bold mb-2 text-center">📋 Table</p>
+<table class="w-full text-center border-collapse text-sm">
+<tr class="bg-blue-100"><th class="border p-2">Doll</th><th class="border p-2">Count</th></tr>
+<tr><td class="border p-2">🦜 Parrot</td><td class="border p-2"><input id="bd_parrot" type="number" class="number-box w-14 h-10"></td></tr>
+<tr><td class="border p-2">🦆 Duck</td><td class="border p-2"><input id="bd_duck" type="number" class="number-box w-14 h-10"></td></tr>
+<tr><td class="border p-2">🐔 Hen</td><td class="border p-2"><input id="bd_hen" type="number" class="number-box w-14 h-10"></td></tr>
+<tr><td class="border p-2">🦉 Owl</td><td class="border p-2"><input id="bd_owl" type="number" class="number-box w-14 h-10"></td></tr>
+<tr><td class="border p-2">🦅 Eagle</td><td class="border p-2"><input id="bd_eagle" type="number" class="number-box w-14 h-10"></td></tr>
+</table>
+</div>
+
+<div class="bg-sky-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">1) Which Dollis most?</p>
+<button class="shape-btn bd-btn" onclick="sel('bd1',this,'parrot')">🦜 Parrot</button>
+<button class="shape-btn bd-btn" onclick="sel('bd1',this,'hen')">🐔 Hen</button>
+<button class="shape-btn bd-btn" onclick="sel('bd1',this,'duck')">🦆 Duck</button>
+</div>
+
+<div class="bg-cyan-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">2) OwlDollthan How many more ParrotDolls?</p>
+<p>6 − 3 = <input id="bd2" type="number" class="number-box w-14 h-10 inline"></p>
+</div>
+
+<div class="bg-indigo-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">3) HenDollis it Duck Dollis it more?</p>
+<button class="shape-btn bd-btn" onclick="sel('bd3',this,'hen')">🐔 Hen</button>
+<button class="shape-btn bd-btn" onclick="sel('bd3',this,'duck')">🦆 Duck</button>
+</div>
+
+<div class="bg-violet-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">4) How many Count more? 5 − 4 = <input id="bd4" type="number" class="number-box w-14 h-10 inline"></p>
+</div>
+
+<div class="bg-purple-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">5) Total birdDolls? <input id="bd5" type="number" class="number-box w-14 h-10 inline"></p>
+</div>
+
+<div class="bg-fuchsia-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">6) The least?
+<button class="shape-btn bd-btn" onclick="sel('bd6',this,'eagle')">🦅 Eagle</button>
+<button class="shape-btn bd-btn" onclick="sel('bd6',this,'owl')">🦉 Owl</button></p>
+</div>
+
+<button class="btn-check" onclick="checkBD()">Check</button>
+</div></div>
+<div id="dollPriceScreen" class="screen">
+<div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅ Back</button><h1>Doll Price</h1></div>
+<div class="content-card text-center">
+<p class="font-bold mb-2">💰 Dollof Price look</p>
+<div class="grid grid-cols-2 gap-2 mb-3 text-sm">
+  <div class="bg-pink-50 p-2 rounded-xl border"><p class="text-2xl">🐰</p><p class="font-bold">Rabbit</p><p class="text-orange-700 font-bold">₹89</p></div>
+  <div class="bg-amber-50 p-2 rounded-xl border"><p class="text-2xl">🐵</p><p class="font-bold">Monkey</p><p class="text-orange-700 font-bold">₹125</p></div>
+  <div class="bg-yellow-50 p-2 rounded-xl border"><p class="text-2xl">🦆</p><p class="font-bold">Duck</p><p class="text-orange-700 font-bold">₹99</p></div>
+  <div class="bg-purple-50 p-2 rounded-xl border"><p class="text-2xl">🐱</p><p class="font-bold">Cat</p><p class="text-orange-700 font-bold">₹69</p></div>
+  <div class="bg-blue-50 p-2 rounded-xl border"><p class="text-2xl">🐶</p><p class="font-bold">Dog</p><p class="text-orange-700 font-bold">₹79</p></div>
+  <div class="bg-orange-50 p-2 rounded-xl border"><p class="text-2xl">🐔</p><p class="font-bold">Hen</p><p class="text-orange-700 font-bold">₹89</p></div>
+</div>
+<div class="bg-orange-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">1) same Price Dolls?
+<button class="shape-btn pr-btn" onclick="sel('pr1',this,'rabbit-hen')">🐰 Rabbit · 🐔 Hen (₹89)</button>
+<button class="shape-btn pr-btn" onclick="sel('pr1',this,'cat-dog')">🐱 Cat · 🐶 Dog</button></p>
+</div>
+<div class="bg-amber-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">2) Duck − Cat = 99−69 = <input id="pr2" type="number" class="number-box w-14 h-10 inline"></p>
+<p>20 Rs difference correctയോ?
+<button class="shape-btn pr-btn" onclick="sel('pr3',this,'yes')">Yes</button>
+<button class="shape-btn pr-btn" onclick="sel('pr3',this,'no')">No</button></p>
+</div>
+<div class="bg-yellow-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">3) 10 Rs difference: 🐶₹79 · 🐰₹89. correct?
+<button class="shape-btn pr-btn" onclick="sel('pr4',this,'yes')">Yes</button>
+<button class="shape-btn pr-btn" onclick="sel('pr4',this,'no')">No</button></p>
+</div>
+<div class="bg-lime-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">4) 90- least Price – How many Doll? <input id="pr5" type="number" class="number-box w-14 h-10 inline"></p>
+</div>
+<div class="bg-green-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">5) Cannot buy with ₹100?
+<button class="shape-btn pr-btn" onclick="sel('pr6',this,'monkey')">🐵 Monkey ₹125</button>
+<button class="shape-btn pr-btn" onclick="sel('pr6',this,'duck')">🦆 Duck ₹99</button></p>
+</div>
+<div class="bg-emerald-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">6) 🐰₹89 bought. Change from ₹100? <input id="pr7" type="number" class="number-box w-14 h-10 inline"></p>
+</div>
+<div class="bg-teal-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">7) 🐱₹69 bought. Change from ₹100? <input id="pr8" type="number" class="number-box w-14 h-10 inline"></p>
+</div>
+<button class="btn-check" onclick="checkPR()">Check</button>
+</div></div>
+<div id="toyFavScreen" class="screen">
+<div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅ Back</button><h1>like Toy</h1></div>
+<div class="content-card text-center">
+<p class="font-bold mb-2">🧸 groupCar like toys</p>
+<div class="grid grid-cols-2 gap-3 mb-3">
+  <div class="bg-blue-50 p-3 rounded-xl border-2 border-blue-200">
+    <p class="text-2xl">🚗🚗🚗🚗🚗</p>
+    <p class="font-bold text-sm">Car · 5 people</p>
+  </div>
+  <div class="bg-green-50 p-3 rounded-xl border-2 border-green-200">
+    <p class="text-2xl">⚽⚽⚽</p>
+    <p class="font-bold text-sm">Ball · 3 people</p>
+  </div>
+  <div class="bg-purple-50 p-3 rounded-xl border-2 border-purple-200">
+    <p class="text-2xl">🤖🤖🤖🤖</p>
+    <p class="font-bold text-sm">Robot · 4 people</p>
+  </div>
+  <div class="bg-pink-50 p-3 rounded-xl border-2 border-pink-200">
+    <p class="text-2xl">🪆🪆</p>
+    <p class="font-bold text-sm">Doll · 2 people</p>
+  </div>
+</div>
+<div class="bg-blue-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">1) more people like?
+<button class="shape-btn tf-btn" onclick="sel('tf1',this,'car')">🚗 Car</button>
+<button class="shape-btn tf-btn" onclick="sel('tf1',this,'robot')">🤖 Robot</button></p>
+</div>
+<div class="bg-sky-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">2) Car like How many people? <input id="tf2" type="number" class="number-box w-14 h-10 inline"></p>
+</div>
+<div class="bg-cyan-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">3) most least Favourite?
+<button class="shape-btn tf-btn" onclick="sel('tf3',this,'doll')">🪆 Doll</button>
+<button class="shape-btn tf-btn" onclick="sel('tf3',this,'ball')">⚽ Ball</button></p>
+</div>
+<div class="bg-indigo-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">4) Total people 5+3+4+2 = <input id="tf4" type="number" class="number-box w-14 h-10 inline"></p>
+</div>
+<div class="bg-violet-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">5) Car − Doll = <input id="tf5" type="number" class="number-box w-14 h-10 inline"></p>
+</div>
+<button class="btn-check" onclick="checkTF()">Check</button>
+</div></div>
+<div id="toyTableScreen" class="screen">
+<div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅ Back</button><h1>Toy Table</h1></div>
+<div class="content-card text-center">
+<p class="font-bold mb-2">📋 picture looking Table write</p>
+<div class="grid grid-cols-4 gap-2 mb-3 text-center">
+  <div class="bg-blue-50 p-2 rounded-xl border"><p class="text-xl">🚗</p><p class="text-xs font-bold">Car</p></div>
+  <div class="bg-green-50 p-2 rounded-xl border"><p class="text-xl">⚽</p><p class="text-xs font-bold">Ball</p></div>
+  <div class="bg-purple-50 p-2 rounded-xl border"><p class="text-xl">🤖</p><p class="text-xs font-bold">Robot</p></div>
+  <div class="bg-pink-50 p-2 rounded-xl border"><p class="text-xl">🪆</p><p class="text-xs font-bold">Doll</p></div>
+</div>
+<div class="bg-blue-50 p-3 rounded-xl border mb-3">
+<table class="w-full text-center border-collapse">
+<tr class="bg-blue-100"><th class="border p-2">Toy</th><th class="border p-2">Count</th></tr>
+<tr><td class="border p-2">🚗 Car</td><td class="border p-2"><input id="tt1" type="number" class="number-box w-14 h-10"></td></tr>
+<tr><td class="border p-2">⚽ Ball</td><td class="border p-2"><input id="tt2" type="number" class="number-box w-14 h-10"></td></tr>
+<tr><td class="border p-2">🤖 Robot</td><td class="border p-2"><input id="tt3" type="number" class="number-box w-14 h-10"></td></tr>
+<tr><td class="border p-2">🪆 Doll</td><td class="border p-2"><input id="tt4" type="number" class="number-box w-14 h-10"></td></tr>
+</table>
+</div>
+<div class="bg-sky-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">Are there toys with the same count?
+<button class="shape-btn tt-btn" onclick="sel('tt5',this,'none')">No</button>
+<button class="shape-btn tt-btn" onclick="sel('tt5',this,'yes')">Yes</button></p>
+</div>
+<div class="bg-cyan-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">one person only like? (2 people Doll)
+<button class="shape-btn tt-btn" onclick="sel('tt6',this,'doll')">🪆 Doll (least)</button>
+<button class="shape-btn tt-btn" onclick="sel('tt6',this,'none')">None</button></p>
+</div>
+<div class="bg-indigo-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">Total = <input id="tt7" type="number" class="number-box w-14 h-10 inline"></p>
+</div>
+<button class="btn-check" onclick="checkTT()">Check</button>
+</div></div>
+<div id="flowerScreen" class="screen">
+<div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅ Back</button><h1>Different Flowers</h1></div>
+<div class="content-card text-center">
+<p class="font-bold mb-2">🌸 How many of each type of flower?</p>
+<div class="grid grid-cols-2 gap-3 mb-3">
+  <div class="bg-rose-50 p-3 rounded-xl border-2 border-rose-200">
+    <p class="text-2xl">🌹🌹🌹🌹🌹🌹🌹🌹</p>
+    <p class="font-bold text-sm">Rose</p>
+  </div>
+  <div class="bg-pink-50 p-3 rounded-xl border-2 border-pink-200">
+    <p class="text-2xl">🌺🌺🌺🌺🌺</p>
+    <p class="font-bold text-sm">Hibiscus</p>
+  </div>
+  <div class="bg-yellow-50 p-3 rounded-xl border-2 border-yellow-200">
+    <p class="text-2xl">🌻🌻🌻🌻🌻🌻</p>
+    <p class="font-bold text-sm">Sunflower</p>
+  </div>
+  <div class="bg-green-50 p-3 rounded-xl border-2 border-green-200">
+    <p class="text-2xl">🌿🌿🌿🌿</p>
+    <p class="font-bold text-sm">Tulsi</p>
+  </div>
+</div>
+<div class="bg-pink-50 p-3 rounded-xl border mb-3">
+<table class="w-full text-center border-collapse text-sm">
+<tr class="bg-pink-100"><th class="border p-2">Flowers</th><th class="border p-2">Count</th></tr>
+<tr><td class="border p-2">🌹 Rose</td><td class="border p-2"><input id="fl_rose" type="number" class="number-box w-14 h-10"></td></tr>
+<tr><td class="border p-2">🌺 Hibiscus</td><td class="border p-2"><input id="fl_chem" type="number" class="number-box w-14 h-10"></td></tr>
+<tr><td class="border p-2">🌻 Sunflower</td><td class="border p-2"><input id="fl_sun" type="number" class="number-box w-14 h-10"></td></tr>
+<tr><td class="border p-2">🌿 Tulsi</td><td class="border p-2"><input id="fl_tulsi" type="number" class="number-box w-14 h-10"></td></tr>
+</table>
+</div>
+<div class="bg-rose-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">1) The most?
+<button class="shape-btn fl-btn" onclick="sel('fl1',this,'rose')">🌹 Rose</button>
+<button class="shape-btn fl-btn" onclick="sel('fl1',this,'sun')">🌻 Sunflower</button></p>
+</div>
+<div class="bg-fuchsia-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">2) Rose − Tulsi = <input id="fl2" type="number" class="number-box w-14 h-10 inline"></p>
+</div>
+<div class="bg-purple-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">3) Total = <input id="fl3" type="number" class="number-box w-14 h-10 inline"></p>
+</div>
+<div class="bg-violet-50 p-3 rounded-xl border mb-2 text-left space-y-1">
+<p class="font-bold">4) The least?
+<button class="shape-btn fl-btn" onclick="sel('fl4',this,'tulsi')">🌿 Tulsi</button>
+<button class="shape-btn fl-btn" onclick="sel('fl4',this,'chem')">🌺 Hibiscus</button></p>
+</div>
+<button class="btn-check" onclick="checkFL()">Check</button>
+</div></div>
+<div id="modelQPScreen" class="screen">
+<div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅ Back</button><h1>Model Question Paper</h1></div>
+<div class="content-card">
+<div class="text-center border-b pb-2 mb-3"><h2 class="text-xl font-bold text-orange-800">🎪 Model QP – Unit 11</h2><p class="text-sm">Marks: 20</p></div>
+<div class="space-y-3">
+<div class="bg-orange-50 p-3 rounded-xl border">
+<p class="font-bold">1. 🪆 🐱5 · 🐶2 · 🐰4 · 🐵3</p>
+<p class="text-center text-xl my-1">🐱🐱🐱🐱🐱 &nbsp; 🐶🐶</p>
+<p>Which is more? ________</p>
+</div>
+<div class="bg-amber-50 p-3 rounded-xl border">
+<p class="font-bold">2. 🦜 Parrot 6 − Owl 3</p>
+<p class="text-center">🦜🦜🦜🦜🦜🦜 − 🦉🦉🦉 = ?</p>
+<p>________</p>
+</div>
+<div class="bg-yellow-50 p-3 rounded-xl border">
+<p class="font-bold">3. 💰 🐰 ₹89 bought. Change from ₹100?</p>
+<p class="text-center">₹100 − ₹89 = ?</p>
+<p>________</p>
+</div>
+<div class="bg-lime-50 p-3 rounded-xl border">
+<p class="font-bold">4. 💰 Cannot buy with ₹100?</p>
+<p class="text-center">🐵 ₹125 &nbsp;/&nbsp; 🦆 ₹99</p>
+<p>________</p>
+</div>
+<div class="bg-green-50 p-3 rounded-xl border">
+<p class="font-bold">5. 🚗 Car Favourite</p>
+<p class="text-center">🚗🚗🚗🚗🚗</p>
+<p>How many people? ________</p>
+</div>
+<div class="bg-emerald-50 p-3 rounded-xl border">
+<p class="font-bold">6. 🧸 5+3+4+2 Total?</p>
+<p>________</p>
+</div>
+<div class="bg-teal-50 p-3 rounded-xl border">
+<p class="font-bold">7. 🌺 🌹8 − 🌿4 =?</p>
+<p>________</p>
+</div>
+<div class="bg-cyan-50 p-3 rounded-xl border">
+<p class="font-bold">8. 🌺 Total Flowers 8+5+6+4=?</p>
+<p>________</p>
+</div>
+<div class="bg-blue-50 p-3 rounded-xl border">
+<p class="font-bold">9. 🦜 Total 6+4+5+3+2=?</p>
+<p>________</p>
+</div>
+<div class="bg-indigo-50 p-3 rounded-xl border">
+<p class="font-bold">10. 💰 🐰·🐔 same Price ₹89?</p>
+<p>________</p>
+</div>
+</div>
+<button class="no-print mt-3" style="background:#0ea5e9;color:#fff;border:none;padding:10px;border-radius:10px;width:100%" onclick="document.getElementById('modelAns').classList.toggle('hidden')">📝 Answer Key</button>
+<div id="modelAns" class="hidden mt-2 p-3 bg-green-50 border rounded text-sm font-bold"><ol class="list-decimal list-inside"><li>Cat</li><li>3</li><li>11</li><li>Monkey</li><li>5</li><li>14</li><li>4</li><li>23</li><li>20</li><li>Yes</li></ol></div>
+</div></div>
+<div id="unitQPScreen" class="screen">
+<div class="header no-print"><button class="back-btn" onclick="showScreen('homeScreen')">⬅ Back</button><h1>Unit Question Paper</h1></div>
+<div class="content-card">
+<div id="unitQPPrintArea">
+<div class="text-center border-b-2 pb-3 mb-3"><h2 class="text-xl font-bold">🎪 Unit QP – Mathematics</h2><p>Class 2 | Unit 11</p><p class="text-sm">Marks: 20 | Time: 30 minutes</p></div>
+<div class="space-y-3">
+<div class="border rounded-xl p-3"><p class="font-bold">1. 🪆 🐰4+🐵3+🐱5+🐶2 Total?</p><p>________</p></div>
+<div class="border rounded-xl p-3"><p class="font-bold">2. 🦜 🦜6 − 🦉3 =?</p><p>________</p></div>
+<div class="border rounded-xl p-3"><p class="font-bold">3. 💰 🦆99 − 🐱69 =?</p><p>________</p></div>
+<div class="border rounded-xl p-3"><p class="font-bold">4. 💰 ₹100 − 🐰89 =?</p><p>________</p></div>
+<div class="border rounded-xl p-3"><p class="font-bold">5. 🚗 Car Favourite How many people?</p><p class="text-center">🚗🚗🚗🚗🚗</p><p>________</p></div>
+<div class="border rounded-xl p-3"><p class="font-bold">6. 🧸 5+3+4+2=?</p><p>________</p></div>
+<div class="border rounded-xl p-3"><p class="font-bold">7. 🌺 🌹8 − 🌿4=?</p><p>________</p></div>
+<div class="border rounded-xl p-3"><p class="font-bold">8. 🌺 8+5+6+4=?</p><p>________</p></div>
+<div class="border rounded-xl p-3"><p class="font-bold">9. 🦜 6+4+5+3+2=?</p><p>________</p></div>
+<div class="border rounded-xl p-3"><p class="font-bold">10. 💰 🐱69 · 🐶79 Difference?</p><p>________</p></div>
+</div>
+</div>
+<div class="no-print mt-4 flex flex-col gap-2">
+<button style="background:#0ea5e9;color:#fff;border:none;padding:10px;border-radius:10px" onclick="document.getElementById('unitAns').classList.toggle('hidden')">📝 Answer Key</button>
+<div id="unitAns" class="hidden p-3 bg-green-50 border rounded text-sm font-bold"><ol class="list-decimal list-inside"><li>14</li><li>3</li><li>30</li><li>11</li><li>5</li><li>14</li><li>4</li><li>23</li><li>20</li><li>10</li></ol></div>
+<button class="bg-gray-800 text-white p-3 rounded w-full font-bold" onclick="window.print()">🖨️ Print</button>
+<button class="bg-blue-700 text-white p-3 rounded w-full font-bold" onclick="window.print()">📄 PDF</button>
+</div>
+</div></div>
+
+
+</div>
+<div class="zoom-bar no-print">
+<button type="button" onclick="adjustZoom(-0.1)">−</button>
+<button type="button" onclick="resetZoom()" style="font-size:.75rem;width:auto;padding:0 8px">100%</button>
+<button type="button" onclick="adjustZoom(0.1)">+</button>
+</div>
+<script>
+let currentZoom=1, ans={};
+function adjustZoom(s){currentZoom=Math.min(2.5,Math.max(.7,currentZoom+s));const e=document.getElementById('appBody');e.style.zoom=currentZoom;e.style.transform='scale('+currentZoom+')';e.style.transformOrigin='top center'}
+function resetZoom(){currentZoom=1;const e=document.getElementById('appBody');e.style.zoom=1;e.style.transform='none'}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+const g=id=>parseInt(document.getElementById(id).value);
+function markBox(id,ok){const el=document.getElementById(id);if(!el)return;el.classList.remove('correct-box','wrong-box');el.classList.add(ok?'correct-box':'wrong-box')}
+function softAlert(ok){alert(ok?'Great, everything is correct!':'Sorry, try again.')}
+function checkList(ids,a){let ok=true;ids.forEach((id,i)=>{const v=g(id);markBox(id,v===a[i]);if(v!==a[i])ok=false});softAlert(ok)}
+function sel(k,btn,v){document.querySelectorAll('.shape-btn').forEach(b=>{if((b.getAttribute('onclick')||'').includes("'"+k+"'"))b.classList.remove('selected')});btn.classList.add('selected');ans[k]=v}
+function checkDC(){
+  const ok=g('dc_rabbit')===4&&g('dc_monkey')===3&&g('dc_cat')===5&&g('dc_dog')===2&&ans.dc1==='cat'&&ans.dc2==='dog'&&g('dc3')===14&&g('dc4')===3&&g('dc5')===7;
+  ['dc_rabbit','dc_monkey','dc_cat','dc_dog','dc3','dc4','dc5'].forEach((id,i)=>markBox(id,g(id)===[4,3,5,2,14,3,7][i]));
+  softAlert(ok)}
+function checkBD(){
+  const ok=g('bd_parrot')===6&&g('bd_duck')===4&&g('bd_hen')===5&&g('bd_owl')===3&&g('bd_eagle')===2&&ans.bd1==='parrot'&&g('bd2')===3&&ans.bd3==='hen'&&g('bd4')===1&&g('bd5')===20&&ans.bd6==='eagle';
+  ['bd_parrot','bd_duck','bd_hen','bd_owl','bd_eagle','bd2','bd4','bd5'].forEach((id,i)=>markBox(id,g(id)===[6,4,5,3,2,3,1,20][i]));
+  softAlert(ok)}
+function checkPR(){const ok=ans.pr1==='rabbit-hen'&&g('pr2')===30&&ans.pr3==='yes'&&ans.pr4==='yes'&&g('pr5')===4&&ans.pr6==='monkey'&&g('pr7')===11&&g('pr8')===31;['pr2','pr5','pr7','pr8'].forEach((id,i)=>markBox(id,g(id)===[30,4,11,31][i]));softAlert(ok)}
+function checkTF(){const ok=ans.tf1==='car'&&g('tf2')===5&&ans.tf3==='doll'&&g('tf4')===14&&g('tf5')===3;['tf2','tf4','tf5'].forEach((id,i)=>markBox(id,g(id)===[5,14,3][i]));softAlert(ok)}
+function checkTT(){const ok=g('tt1')===5&&g('tt2')===3&&g('tt3')===4&&g('tt4')===2&&ans.tt5==='none'&&ans.tt6==='doll'&&g('tt7')===14;['tt1','tt2','tt3','tt4','tt7'].forEach((id,i)=>markBox(id,g(id)===[5,3,4,2,14][i]));softAlert(ok)}
+function checkFL(){const ok=g('fl_rose')===8&&g('fl_chem')===5&&g('fl_sun')===6&&g('fl_tulsi')===4&&ans.fl1==='rose'&&g('fl2')===4&&g('fl3')===23&&ans.fl4==='tulsi';['fl_rose','fl_chem','fl_sun','fl_tulsi','fl2','fl3'].forEach((id,i)=>markBox(id,g(id)===[8,5,6,4,4,23][i]));softAlert(ok)}
+</script>
+</body>
+</html>
